@@ -1,86 +1,97 @@
-# QuickSplit — 交接文件
+# 麻辣勾餓團台中看阿南 — 交接文件
 
 ## 這是什麼
 
-一個 Mobile-first 的朋友分帳 Web App，支援 7 位固定成員、即時同步（Supabase Realtime），以及「最少轉帳次數」的結算功能。
+7 人固定成員的朋友分帳 Web App，支援即時同步（Supabase Realtime）以及「最少轉帳次數」結算。
 
 ---
 
-## 你還需要做的事（必要）
+## 已上線資訊
 
-### 1. 建立 Supabase 專案
+| 項目 | 內容 |
+|---|---|
+| **線上網址** | Vercel 部署（連結在 Vercel Dashboard 查） |
+| **GitHub** | https://github.com/Sallynium/betsu-betsu |
+| **Supabase 專案** | https://lpnnmfjyvlgnudkainsi.supabase.co |
 
-1. 前往 [supabase.com](https://supabase.com) 建立帳號並新增一個 Project
-2. 進入專案後，點左側 **SQL Editor**
-3. 複製 [`supabase/schema.sql`](supabase/schema.sql) 的全部內容貼入並執行
-   - 這會建立 `members`、`bills`、`bill_splits` 三張表
-   - 自動塞入 7 位成員（A～G）
-   - 開啟三張表的 Realtime
+> 推送到 GitHub `main` branch 會自動觸發 Vercel 重新部署。
 
-### 2. 設定環境變數
+---
 
-在 `quicksplit/` 目錄下建立 `.env.local` 檔案：
-
-```
-NEXT_PUBLIC_SUPABASE_URL=https://你的專案ID.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=你的anon金鑰
-```
-
-去哪裡找金鑰：Supabase 專案 → **Project Settings** → **API** → Project URL 和 anon public key
-
-### 3. 啟動開發伺服器
+## 本地開發
 
 ```bash
-cd quicksplit
+# 在 repo 根目錄（即 Next.js 專案根目錄）
 npm run dev
 ```
 
 打開 http://localhost:3000 即可使用。
 
----
-
-## 部署到 Vercel（選用）
-
-```bash
-# 安裝 Vercel CLI
-npm i -g vercel
-
-cd quicksplit
-vercel
+`.env.local` 已建立，內容：
+```
+NEXT_PUBLIC_SUPABASE_URL=https://lpnnmfjyvlgnudkainsi.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=sb_publishable_Ha3euH7-Hidelqr17YwkHQ_AfGsPlcU
 ```
 
-在 Vercel 的 Environment Variables 裡加入 `NEXT_PUBLIC_SUPABASE_URL` 和 `NEXT_PUBLIC_SUPABASE_ANON_KEY`，和 `.env.local` 一樣的值。
+---
+
+## 成員名單
+
+| ID | 名字 |
+|---|---|
+| 1 | Ruru |
+| 2 | 女毛 |
+| 3 | 寧寧 |
+| 4 | 吉哥哥 |
+| 5 | ovob |
+| 6 | 波奇塔 |
+| 7 | 毛毛0 |
+
+要改名字：直接去 Supabase SQL Editor 執行 `UPDATE members SET name = '新名字' WHERE id = X;`
 
 ---
 
 ## 功能說明
 
 ### Dashboard（首頁）
-- 頂部列顯示 7 位成員名稱，**點任何一個名字可以直接改名**
-- 名字改動即時同步給所有人
+- 頂部列顯示 7 位成員名稱（純顯示，不可點擊改名）
 - 下方是帳目列表，由新到舊排列
 - 點「編輯」可以修改或刪除帳目
 
 ### 新增帳目（➕）
-1. 輸入**項目名稱**（例：晚餐）
+1. 輸入**項目名稱**
 2. 輸入**總金額**
-3. 選擇**付款人**（誰先付）
-4. 勾選**分攤成員**
-   - 不輸入金額 → 自動平均分攤剩餘金額
-   - 輸入金額 → 鎖定該金額，其餘勾選者均分剩餘
-   - 點 ✕ 可清除手動輸入，回到自動模式
+3. 選擇**付款人**
+4. 分攤成員**預設全員勾選**
+   - 不輸入金額 → 自動平均分攤
+   - 輸入金額 → 鎖定，其餘人均分剩餘
+   - 點 ✕ 可清除手動金額，回到自動模式
 
 ### 結算（💰）
-- 顯示每位成員的**淨餘額**（正數=別人欠他，負數=他欠別人）
-- **最少轉帳次數**：用貪婪算法算出最少幾筆轉帳可以結清所有債務
-- 資料是累積的，不會自動清零
+- 顯示每位成員的淨餘額（綠色=收款方、紅色=付款方）
+- 最少轉帳次數：貪婪算法算出最少幾筆可結清
+- 資料累積，不會自動清零
+
+---
+
+## 主題色票
+
+| 用途 | Hex |
+|---|---|
+| 背景 | `#FDFCF8` |
+| 主色（按鈕/金額/header）| `#7D8E95` |
+| 成員標籤 | `#E5D3B3` |
+| 邊框/次要 | `#C7B7A3` |
+| 文字 | `#3D3D3D` |
+| 欠錢（付款方）| `#B35D58` |
+| 收錢（收款方）| `#5B7B61` |
 
 ---
 
 ## 專案結構
 
 ```
-quicksplit/
+(repo root = Next.js 專案根目錄)
 ├── src/
 │   ├── app/
 │   │   ├── page.tsx                    # Dashboard
@@ -89,7 +100,7 @@ quicksplit/
 │   │   └── settlement/page.tsx         # 結算
 │   ├── components/
 │   │   ├── BottomNav.tsx               # 底部導覽列
-│   │   ├── MembersBar.tsx              # 成員名稱列（可編輯）
+│   │   ├── MembersBar.tsx              # 成員名稱列（純顯示）
 │   │   ├── BillCard.tsx                # 單筆帳目卡片
 │   │   ├── BillList.tsx                # 帳目列表（含 Realtime）
 │   │   ├── BillForm.tsx                # 新增/編輯表單
@@ -101,10 +112,8 @@ quicksplit/
 │       └── supabase/
 │           ├── client.ts               # 瀏覽器端 Supabase client
 │           └── server.ts               # Server Component 用 Supabase client
-├── supabase/
-│   └── schema.sql                      # 資料庫 schema + seed
-├── .env.local.example                  # 環境變數範本
-└── HANDOFF.md                          # 本文件
+└── supabase/
+    └── schema.sql                      # 資料庫 schema + seed
 ```
 
 ---
@@ -115,16 +124,16 @@ quicksplit/
 
 ```
 1. 手動輸入金額的成員 → 金額鎖定
-2. 未輸入的成員 → 均分剩餘金額
+2. 未輸入的成員 → 均分剩餘
    剩餘 = 總金額 - 所有手動金額之和
    自動金額 = 剩餘 / 未輸入人數
 ```
 
-### 最少轉帳（`src/lib/settlement.ts`）
+### 最少轉帳 (`src/lib/settlement.ts`)
 
 ```
 1. 計算每人淨餘額：
-   net[付款人] += 每筆帳的總金額
+   net[付款人] += 每筆帳總金額
    net[分攤者] -= 每筆帳中該人的分攤金額
 
 2. 貪婪配對：
@@ -138,8 +147,8 @@ quicksplit/
 
 | 技術 | 版本 | 用途 |
 |---|---|---|
-| Next.js | 16.2.5 | App Router，SSR + Client Components |
-| React | 19.2.4 | UI |
+| Next.js | 15.x | App Router，SSR + Client Components |
+| React | 19.x | UI |
 | Tailwind CSS | 4.x | 樣式（v4 語法：`@import "tailwindcss"`）|
 | Supabase JS | 2.x | 資料庫操作 + Realtime 訂閱 |
 | @supabase/ssr | 0.x | Server Component 用的 Supabase client |
@@ -152,8 +161,8 @@ quicksplit/
 **Q: 即時更新沒有作用？**  
 確認 Supabase SQL Editor 裡有執行 `alter publication supabase_realtime add table ...` 那三行。
 
-**Q: 頁面出現 500 錯誤？**  
-檢查 `.env.local` 的 URL 和 Key 是否正確，且沒有多餘空格。
+**Q: Vercel 上出現 Server Component 錯誤？**  
+去 Vercel → 專案 → Settings → Environment Variables，確認兩個環境變數都有設，然後重新 Redeploy。
 
 **Q: 分攤金額有小數問題？**  
-例如 100 ÷ 3 = 33.33...。App 會四捨五入到兩位小數，可能有 ±0.01 的差距，這是正常的。如果需要精確到個位數，可以手動調整其中一人的金額。
+例如 100 ÷ 3 = 33.33...。App 四捨五入到兩位小數，可能有 ±0.01 差距，屬正常。可手動調整其中一人金額。
