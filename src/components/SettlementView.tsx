@@ -48,32 +48,32 @@ export default function SettlementView({ initialBills, members }: Props) {
   return (
     <div className="px-4 pt-5 space-y-6 pb-6">
       {/* Summary */}
-      <div className="bg-indigo-50 border border-indigo-100 rounded-2xl px-4 py-3">
-        <p className="text-xs text-indigo-500 font-medium">
+      <div className="bg-[#E5D3B3]/40 border border-[#C7B7A3]/40 rounded-2xl px-4 py-3">
+        <p className="text-xs text-[#7D8E95] font-medium">
           共 {bills.length} 筆帳目・需 {transfers.length} 次轉帳結清
         </p>
       </div>
 
       {/* Net balances */}
       <section>
-        <h2 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">各人餘額</h2>
+        <h2 className="text-xs font-bold text-[#C7B7A3] uppercase tracking-wider mb-3">各人餘額</h2>
         <div className="space-y-2">
           {allBalances.map(({ name, net }) => (
             <div
               key={name}
-              className="flex justify-between items-center bg-white border border-gray-100 rounded-xl px-4 py-3 shadow-sm"
+              className="flex justify-between items-center bg-white border border-[#C7B7A3]/30 rounded-xl px-4 py-3 shadow-sm"
             >
-              <span className="font-semibold text-gray-800">{name}</span>
+              <span className="font-semibold text-[#3D3D3D]">{name}</span>
               <div className="flex items-center gap-1.5">
                 {net !== 0 && (
                   <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${
-                    net > 0 ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-600'
+                    net > 0 ? 'bg-[#5B7B61]/15 text-[#5B7B61]' : 'bg-[#B35D58]/15 text-[#B35D58]'
                   }`}>
                     {net > 0 ? '收款方' : '付款方'}
                   </span>
                 )}
                 <span className={`font-bold text-base ${
-                  net > 0 ? 'text-green-600' : net < 0 ? 'text-red-500' : 'text-gray-400'
+                  net > 0 ? 'text-[#5B7B61]' : net < 0 ? 'text-[#B35D58]' : 'text-gray-400'
                 }`}>
                   {net === 0 ? '持平' : `${net > 0 ? '+' : ''}$${fmt(Math.abs(net))}`}
                 </span>
@@ -85,11 +85,11 @@ export default function SettlementView({ initialBills, members }: Props) {
 
       {/* Minimum transfers */}
       <section>
-        <h2 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">
+        <h2 className="text-xs font-bold text-[#C7B7A3] uppercase tracking-wider mb-3">
           最少轉帳（{transfers.length} 筆）
         </h2>
         {transfers.length === 0 ? (
-          <div className="flex flex-col items-center py-10 text-gray-400">
+          <div className="flex flex-col items-center py-10 text-[#C7B7A3]">
             <span className="text-4xl mb-3">🎉</span>
             <p className="text-sm font-medium">大家已經結清了！</p>
           </div>
@@ -98,16 +98,22 @@ export default function SettlementView({ initialBills, members }: Props) {
             {transfers.map((t, i) => (
               <div
                 key={i}
-                className="flex items-center bg-white border border-gray-100 rounded-xl px-4 py-3.5 shadow-sm gap-2"
+                className="flex items-center bg-white border border-[#C7B7A3]/30 rounded-xl px-4 py-3.5 shadow-sm gap-2 overflow-hidden"
               >
-                <span className="font-semibold text-gray-700 w-10 text-center">{getName(t.from)}</span>
-                <div className="flex-1 flex items-center gap-1">
-                  <div className="flex-1 h-px bg-gray-200" />
-                  <span className="text-gray-400 text-sm">→</span>
-                  <div className="flex-1 h-px bg-gray-200" />
+                <span className="font-semibold text-[#3D3D3D] whitespace-nowrap shrink-0 text-sm">
+                  {getName(t.from)}
+                </span>
+                <div className="flex-1 flex items-center gap-1 min-w-0">
+                  <div className="flex-1 h-px bg-[#C7B7A3]/40" />
+                  <span className="text-[#C7B7A3] text-xs shrink-0">→</span>
+                  <div className="flex-1 h-px bg-[#C7B7A3]/40" />
                 </div>
-                <span className="font-semibold text-gray-700 w-10 text-center">{getName(t.to)}</span>
-                <span className="ml-2 font-bold text-indigo-600 text-base">${fmt(t.amount)}</span>
+                <span className="font-semibold text-[#3D3D3D] whitespace-nowrap shrink-0 text-sm">
+                  {getName(t.to)}
+                </span>
+                <span className="font-bold text-[#7D8E95] text-sm whitespace-nowrap shrink-0 ml-1">
+                  ${fmt(t.amount)}
+                </span>
               </div>
             ))}
           </div>

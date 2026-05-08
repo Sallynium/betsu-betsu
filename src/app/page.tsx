@@ -18,9 +18,9 @@ export default async function Dashboard() {
 
   return (
     <div>
-      <header className="bg-indigo-600 text-white px-4 pt-12 pb-5">
-        <h1 className="text-2xl font-bold tracking-tight">QuickSplit</h1>
-        <p className="text-indigo-300 text-sm mt-0.5">共同帳本</p>
+      <header className="bg-[#7D8E95] text-white px-4 pt-12 pb-5">
+        <h1 className="text-2xl font-bold tracking-tight">麻辣勾餓團台中看阿南</h1>
+        <p className="text-white/60 text-sm mt-0.5">共同帳本</p>
       </header>
 
       <MembersBar initial={members ?? []} />

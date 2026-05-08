@@ -13,7 +13,7 @@ export default function BottomNav() {
   const pathname = usePathname()
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-200">
+    <nav className="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-[#C7B7A3]/30">
       <div className="max-w-lg mx-auto flex justify-around">
         {links.map(({ href, label, icon }) => {
           const active = pathname === href
@@ -22,7 +22,7 @@ export default function BottomNav() {
               key={href}
               href={href}
               className={`flex flex-col items-center py-2 px-6 text-xs gap-0.5 transition-colors ${
-                active ? 'text-indigo-600' : 'text-gray-500 hover:text-indigo-500'
+                active ? 'text-[#7D8E95]' : 'text-[#C7B7A3] hover:text-[#7D8E95]'
               }`}
             >
               <span className="text-xl leading-none">{icon}</span>

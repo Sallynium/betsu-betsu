@@ -15,19 +15,19 @@ export default function BillCard({ bill, members }: Props) {
   const getName = (id: number) => members.find(m => m.id === id)?.name ?? String(id)
 
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 mb-3">
+    <div className="bg-white rounded-2xl shadow-sm border border-[#C7B7A3]/30 p-4 mb-3">
       <div className="flex justify-between items-start gap-2">
         <div className="flex-1 min-w-0">
-          <p className="font-semibold text-gray-800 truncate">{bill.title}</p>
-          <p className="text-xs text-gray-400 mt-0.5">付款：{payer?.name}</p>
+          <p className="font-semibold text-[#3D3D3D] truncate">{bill.title}</p>
+          <p className="text-xs text-[#C7B7A3] mt-0.5">付款：{payer?.name}</p>
         </div>
         <div className="flex items-center gap-2 flex-shrink-0">
-          <span className="text-lg font-bold text-indigo-600">
+          <span className="text-lg font-bold text-[#7D8E95]">
             ${fmt(bill.total)}
           </span>
           <Link
             href={`/bills/${bill.id}/edit`}
-            className="text-xs text-gray-400 hover:text-indigo-500 border border-gray-200 rounded-lg px-2 py-1 transition-colors"
+            className="text-xs text-[#C7B7A3] hover:text-[#7D8E95] border border-[#C7B7A3]/40 rounded-lg px-2 py-1 transition-colors"
           >
             編輯
           </Link>
@@ -39,7 +39,7 @@ export default function BillCard({ bill, members }: Props) {
           {bill.splits.map(s => (
             <span
               key={s.id}
-              className="bg-gray-50 border border-gray-200 rounded-full text-xs px-2.5 py-1 text-gray-600"
+              className="bg-[#E5D3B3]/30 border border-[#C7B7A3]/30 rounded-full text-xs px-2.5 py-1 text-[#3D3D3D]"
             >
               {getName(s.member_id)} ${fmt(s.amount)}
             </span>

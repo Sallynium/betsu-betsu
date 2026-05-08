@@ -17,9 +17,9 @@ export default async function SettlementPage() {
 
   return (
     <div>
-      <header className="bg-indigo-600 text-white px-4 pt-12 pb-5">
+      <header className="bg-[#7D8E95] text-white px-4 pt-12 pb-5">
         <h1 className="text-2xl font-bold tracking-tight">結算</h1>
-        <p className="text-indigo-300 text-sm mt-0.5">累積所有帳目的結果</p>
+        <p className="text-white/60 text-sm mt-0.5">累積所有帳目的結果</p>
       </header>
       <SettlementView
         initialBills={(bills ?? []) as BillWithSplits[]}

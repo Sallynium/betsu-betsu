@@ -24,7 +24,7 @@ export default function BillForm({ members, bill }: Props) {
       const existing = bill?.splits.find(s => s.member_id === m.id)
       return {
         memberId: m.id,
-        checked: !!existing,
+        checked: bill ? !!existing : true,
         manualAmount: existing ? String(existing.amount) : '',
       }
     })
@@ -124,7 +124,7 @@ export default function BillForm({ members, bill }: Props) {
       <div>
         <label className="block text-sm font-semibold text-gray-700 mb-1.5">項目名稱</label>
         <input
-          className="w-full border border-gray-300 rounded-xl px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent"
+          className="w-full border border-[#C7B7A3]/60 rounded-xl px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-[#7D8E95]/50 focus:border-transparent bg-white text-[#3D3D3D]"
           placeholder="例：晚餐、計程車、購物"
           value={title}
           onChange={e => setTitle(e.target.value)}
@@ -135,7 +135,7 @@ export default function BillForm({ members, bill }: Props) {
       <div>
         <label className="block text-sm font-semibold text-gray-700 mb-1.5">總金額 (NT$)</label>
         <input
-          className="w-full border border-gray-300 rounded-xl px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent"
+          className="w-full border border-[#C7B7A3]/60 rounded-xl px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-[#7D8E95]/50 focus:border-transparent bg-white text-[#3D3D3D]"
           type="number"
           inputMode="decimal"
           placeholder="0"
@@ -157,8 +157,8 @@ export default function BillForm({ members, bill }: Props) {
               onClick={() => setPayerId(m.id)}
               className={`px-4 py-1.5 rounded-full text-sm font-medium border transition-colors ${
                 payerId === m.id
-                  ? 'bg-indigo-600 text-white border-indigo-600'
-                  : 'bg-white text-gray-700 border-gray-300 hover:border-indigo-300'
+                  ? 'bg-[#7D8E95] text-white border-[#7D8E95]'
+                  : 'bg-white text-[#3D3D3D] border-[#C7B7A3]/60 hover:border-[#7D8E95]/50'
               }`}
             >
               {m.name}
@@ -172,7 +172,7 @@ export default function BillForm({ members, bill }: Props) {
         <div className="flex justify-between items-center mb-2">
           <label className="text-sm font-semibold text-gray-700">分攤成員</label>
           {totalNum > 0 && checkedEntries.length > 0 && (
-            <span className="text-xs text-indigo-500 font-medium">
+            <span className="text-xs text-[#7D8E95] font-medium">
               未輸入者均分：{autoAmtDisplay}
             </span>
           )}
@@ -185,14 +185,14 @@ export default function BillForm({ members, bill }: Props) {
               <div
                 key={m.id}
                 className={`flex items-center gap-3 rounded-xl px-3 py-2.5 border transition-colors ${
-                  entry.checked ? 'bg-white border-indigo-200' : 'bg-gray-50 border-gray-200'
+                  entry.checked ? 'bg-white border-[#7D8E95]/30' : 'bg-[#FDFCF8] border-[#C7B7A3]/40'
                 }`}
               >
                 <input
                   type="checkbox"
                   checked={entry.checked}
                   onChange={() => toggleMember(m.id)}
-                  className="w-4 h-4 accent-indigo-600 flex-shrink-0"
+                  className="w-4 h-4 accent-[#7D8E95] flex-shrink-0"
                 />
                 <span className="w-12 font-medium text-gray-800 text-sm flex-shrink-0">{m.name}</span>
                 {entry.checked && (
@@ -203,7 +203,7 @@ export default function BillForm({ members, bill }: Props) {
                       placeholder={autoAmt > 0 ? (Math.round(autoAmt * 100) / 100).toFixed(2) : '自動'}
                       value={entry.manualAmount}
                       onChange={e => setManual(m.id, e.target.value)}
-                      className="flex-1 border border-gray-200 rounded-lg px-2 py-1.5 text-sm text-right focus:outline-none focus:ring-1 focus:ring-indigo-300"
+                      className="flex-1 border border-[#C7B7A3]/50 rounded-lg px-2 py-1.5 text-sm text-right focus:outline-none focus:ring-1 focus:ring-[#7D8E95]/40 bg-white text-[#3D3D3D]"
                       min="0"
                       step="1"
                     />
@@ -234,7 +234,7 @@ export default function BillForm({ members, bill }: Props) {
       <button
         type="submit"
         disabled={saving}
-        className="w-full bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold py-3.5 rounded-xl text-base transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+        className="w-full bg-[#7D8E95] hover:bg-[#6b7b82] active:bg-[#5d6c72] text-white font-semibold py-3.5 rounded-xl text-base transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {saving ? '儲存中...' : isEdit ? '儲存修改' : '新增帳目'}
       </button>

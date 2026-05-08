@@ -8,8 +8,8 @@ export default async function NewBillPage() {
 
   return (
     <div>
-      <header className="bg-indigo-600 text-white px-4 pt-12 pb-5 flex items-center gap-3">
-        <Link href="/" className="text-indigo-200 hover:text-white text-2xl leading-none">‹</Link>
+      <header className="bg-[#7D8E95] text-white px-4 pt-12 pb-5 flex items-center gap-3">
+        <Link href="/" className="text-white/60 hover:text-white text-2xl leading-none">‹</Link>
         <h1 className="text-xl font-bold">新增帳目</h1>
       </header>
       <BillForm members={members ?? []} />
